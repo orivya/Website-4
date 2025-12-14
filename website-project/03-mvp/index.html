@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delay & Reverb Calculator - Free BPM to MS Tool | MixCalc</title>
+  <meta name="description" content="Calculate delay and reverb timing instantly. Free online tool converts BPM to milliseconds for perfect tempo-synced effects. Used by thousands of producers.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Delay & Reverb Calculator - Free BPM to MS Tool | MixCalc">
+  <meta property="og:description" content="Calculate delay and reverb timing instantly. Free professional timing calculator for music producers.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:url" content="https://mixcalc.com/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Delay & Reverb Calculator | MixCalc">
+  <meta name="twitter:description" content="Free professional timing calculator for music producers.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://mixcalc.com/">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MixCalc - Delay & Reverb Calculator",
+    "description": "Free online calculator for delay and reverb timing. Converts BPM to milliseconds for all note values including dotted and triplet.",
+    "url": "https://mixcalc.com/",
+    "applicationCategory": "Multimedia",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "MixCalc"
+    }
+  }
+  </script>
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate delay time from BPM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To calculate delay time from BPM, use the formula: 60,000 ÷ BPM = quarter note in milliseconds. For example, at 120 BPM: 60,000 ÷ 120 = 500ms for a quarter note. Divide by 2 for eighth notes (250ms), by 4 for sixteenth notes (125ms)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is pre-delay in reverb?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pre-delay is the time between the original sound and the onset of the reverb. It creates separation between the dry signal and the wet reverb, helping maintain clarity. Typical values range from 20-150ms, with tempo-synced pre-delays often using 1/8 or 1/16 note values."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I sync delay to tempo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Syncing delay to your song's tempo helps the effect blend musically with your track. Tempo-synced delays sit rhythmically in the mix and don't clash with the groove. Common choices are 1/4 note for slower, spacious delays or 1/8 and 1/16 notes for tighter, rhythmic effects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a dotted note delay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A dotted note delay is 1.5 times the length of a regular note. A dotted eighth note, for example, equals an eighth note plus a sixteenth note. Dotted delays create a bouncy, rhythmic feel popular in genres like ambient, rock, and country."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What delay time for 120 BPM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 120 BPM: Quarter note (1/4) = 500ms, Eighth note (1/8) = 250ms, Sixteenth note (1/16) = 125ms. For dotted values: Dotted eighth = 375ms. For triplets: Eighth note triplet = 167ms."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-tool" class="skip-link">Skip to calculator</a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <svg width="120" height="28" viewBox="0 0 200 50" aria-hidden="true">
+          <g fill="#7d9b8a">
+            <rect x="4" y="20" width="4" height="10" rx="2"/>
+            <rect x="12" y="12" width="4" height="26" rx="2"/>
+            <rect x="20" y="16" width="4" height="18" rx="2"/>
+            <rect x="28" y="8" width="4" height="34" rx="2"/>
+            <rect x="36" y="14" width="4" height="22" rx="2"/>
+          </g>
+          <text x="52" y="35" fill="#1a1d1b" font-family="Inter, sans-serif" font-weight="700" font-size="24">MixCalc</text>
+        </svg>
+        <span class="sr-only">MixCalc</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" class="nav-link">Calculator</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="/pricing.html" class="nav-link">Pricing</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="/" class="mobile-nav-link">Calculator</a>
+      <a href="/about.html" class="mobile-nav-link">About</a>
+      <a href="/pricing.html" class="mobile-nav-link">Pricing</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Calculate Delay & Reverb Timing Instantly</h1>
+        <p class="hero-subtitle">Free professional tools for music producers and mixing engineers. Sync your delays and reverbs to any tempo.</p>
+      </div>
+    </section>
+
+    <!-- Tool Section -->
+    <section id="main-tool" class="tool-section" style="padding-top: 0;">
+      <div class="container">
+        <div class="tool-card" role="application" aria-label="Delay and reverb timing calculator">
+          <!-- BPM Input -->
+          <div class="bpm-input-group">
+            <label for="bpm-input" class="bpm-label">Enter BPM</label>
+            <div class="bpm-input-wrapper">
+              <input
+                type="number"
+                id="bpm-input"
+                class="bpm-input"
+                min="20"
+                max="300"
+                value="120"
+                placeholder="120"
+                aria-describedby="bpm-hint"
+              >
+              <span class="bpm-suffix">BPM</span>
+              <button id="tap-tempo-btn" class="tap-tempo-btn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+                Tap Tempo
+              </button>
+            </div>
+            <div class="bpm-presets">
+              <span style="font-size: 0.75rem; color: var(--text-muted); margin-right: 0.5rem;">Common:</span>
+              <button type="button" class="preset-btn" data-bpm="60">60</button>
+              <button type="button" class="preset-btn" data-bpm="90">90</button>
+              <button type="button" class="preset-btn" data-bpm="100">100</button>
+              <button type="button" class="preset-btn" data-bpm="120">120</button>
+              <button type="button" class="preset-btn" data-bpm="128">128</button>
+              <button type="button" class="preset-btn" data-bpm="140">140</button>
+              <button type="button" class="preset-btn" data-bpm="150">150</button>
+            </div>
+          </div>
+
+          <!-- Results Table -->
+          <div class="results-section">
+            <div class="results-header">
+              <h2 class="results-title">Delay Times</h2>
+            </div>
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Note</th>
+                  <th>Normal</th>
+                  <th>Dotted</th>
+                  <th>Triplet</th>
+                </tr>
+              </thead>
+              <tbody id="results-body">
+                <!-- Results populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pre-delay Section -->
+          <div class="predelay-section">
+            <h3 class="predelay-title">Reverb Pre-Delay Suggestions</h3>
+            <div class="predelay-grid">
+              <div class="predelay-card highlight">
+                <div class="predelay-label">Tempo-Synced (1/8)</div>
+                <div class="predelay-value" id="predelay-tempo">250 ms</div>
+              </div>
+              <div class="predelay-card">
+                <div class="predelay-label">Short (Tight)</div>
+                <div class="predelay-value">20-40 ms</div>
+              </div>
+              <div class="predelay-card">
+                <div class="predelay-label">Medium (Natural)</div>
+                <div class="predelay-value">50-80 ms</div>
+              </div>
+              <div class="predelay-card">
+                <div class="predelay-label">Long (Spacious)</div>
+                <div class="predelay-value">100-150 ms</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>Get perfect delay timing in three simple steps</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Enter Your BPM</h3>
+            <p>Type your song's tempo or use tap tempo to detect it automatically.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>See All Timing Values</h3>
+            <p>Instantly view delay times for every note value, including dotted and triplet variations.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Copy & Use</h3>
+            <p>Click to copy any value and paste directly into your DAW's delay or reverb plugin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Use MixCalc?</h2>
+          <p>Built by mixing engineers, for mixing engineers</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3>Instant Results</h3>
+            <p>No submit button needed. Results update in real-time as you type your BPM.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h3>Tap Tempo</h3>
+            <p>Don't know your BPM? Tap along to your track and we'll calculate it for you.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+            </div>
+            <h3>One-Click Copy</h3>
+            <p>Copy any timing value to your clipboard with a single click. Paste directly into your DAW.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <h3>Works Everywhere</h3>
+            <p>Fully responsive design works on desktop, tablet, and mobile. Use it in the studio or on the go.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Privacy First</h3>
+            <p>No account required. No data collection. Your BPM is saved locally in your browser only.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <h3>Remembers Your Settings</h3>
+            <p>Your last BPM is saved automatically. Come back anytime and pick up where you left off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" style="background: var(--bg-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know about delay and reverb timing</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do you calculate delay time from BPM?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>To calculate delay time from BPM, use the formula: <code>60,000 ÷ BPM = quarter note in milliseconds</code>.</p>
+              <p>For example, at 120 BPM: 60,000 ÷ 120 = 500ms for a quarter note.</p>
+              <p>For other note values:</p>
+              <ul>
+                <li>Eighth note: Divide by 2 (250ms at 120 BPM)</li>
+                <li>Sixteenth note: Divide by 4 (125ms at 120 BPM)</li>
+                <li>Dotted notes: Multiply by 1.5</li>
+                <li>Triplets: Multiply by 2/3</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What is pre-delay in reverb?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Pre-delay is the time between the original sound and the onset of the reverb. It creates separation between the dry signal and the wet reverb, helping maintain clarity in your mix.</p>
+              <p>Short pre-delay (20-40ms) keeps things tight and intimate. Medium pre-delay (50-80ms) sounds natural, like a real room. Longer pre-delay (100-150ms) creates dramatic, spacious effects.</p>
+              <p>A common technique is to set pre-delay to a tempo-synced value (like 1/8 or 1/16 note) so the reverb sits rhythmically in the mix.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Should I sync delay to tempo?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>In most cases, yes! Syncing delay to your song's tempo helps the effect blend musically with your track. Tempo-synced delays sit rhythmically in the mix and don't clash with the groove.</p>
+              <p>Common choices:</p>
+              <ul>
+                <li><strong>1/4 note:</strong> Spacious, obvious delay (great for vocals, lead instruments)</li>
+                <li><strong>1/8 note:</strong> Classic rock/pop delay, moderate spacing</li>
+                <li><strong>Dotted 1/8:</strong> Creates that "bouncing ball" effect (U2, The Edge style)</li>
+                <li><strong>1/16 note:</strong> Tight, thickening effect (great for adding depth without obvious repeats)</li>
+              </ul>
+              <p>That said, sometimes an un-synced delay (like a slapback around 80-120ms) can add character without being rhythmic.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What is a dotted note delay?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>A dotted note is 1.5 times the length of a regular note. In music notation, a dot after a note adds half its value to itself.</p>
+              <p>For example, a dotted eighth note equals an eighth note plus a sixteenth note (1.5 × eighth note).</p>
+              <p>Dotted delays create a bouncy, rhythmic feel that's popular in many genres. The "dotted eighth note delay" is particularly famous in ambient, rock, and country music—it creates that characteristic "galloping" or "bouncing" effect you hear in songs by U2, Coldplay, and many others.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What delay time for 120 BPM?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>At 120 BPM, here are your delay times:</p>
+              <ul>
+                <li><strong>Whole note (1/1):</strong> 2000ms</li>
+                <li><strong>Half note (1/2):</strong> 1000ms</li>
+                <li><strong>Quarter note (1/4):</strong> 500ms</li>
+                <li><strong>Eighth note (1/8):</strong> 250ms</li>
+                <li><strong>Sixteenth note (1/16):</strong> 125ms</li>
+                <li><strong>Dotted eighth:</strong> 375ms</li>
+                <li><strong>Eighth triplet:</strong> 167ms</li>
+              </ul>
+              <p>Use our calculator above to get values for any BPM!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Found This Useful?</h2>
+        <p>Share MixCalc with your fellow producers and mixing engineers.</p>
+        <div class="share-buttons">
+          <a href="https://twitter.com/intent/tweet?text=Check%20out%20MixCalc%20-%20a%20free%20delay%20and%20reverb%20timing%20calculator%20for%20music%20producers&url=https://mixcalc.com" target="_blank" rel="noopener" class="share-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            Share on X
+          </a>
+          <button class="share-btn" onclick="Utils.copyToClipboard('https://mixcalc.com'); Utils.showToast('Link copied!');">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            Copy Link
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <svg width="120" height="28" viewBox="0 0 200 50" aria-hidden="true">
+              <g fill="#7d9b8a">
+                <rect x="4" y="20" width="4" height="10" rx="2"/>
+                <rect x="12" y="12" width="4" height="26" rx="2"/>
+                <rect x="20" y="16" width="4" height="18" rx="2"/>
+                <rect x="28" y="8" width="4" height="34" rx="2"/>
+                <rect x="36" y="14" width="4" height="22" rx="2"/>
+              </g>
+              <text x="52" y="35" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">MixCalc</text>
+            </svg>
+          </a>
+          <p class="footer-description">Free professional timing tools for music producers and mixing engineers.</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Tools</h4>
+          <div class="footer-links">
+            <a href="/" class="footer-link">Delay Calculator</a>
+            <a href="/#main-tool" class="footer-link">Tap Tempo</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="/about.html" class="footer-link">About</a>
+            <a href="/pricing.html" class="footer-link">Pricing</a>
+            <a href="/privacy.html" class="footer-link">Privacy Policy</a>
+            <a href="/terms.html" class="footer-link">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2024 MixCalc. Made for music makers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tap Tempo Modal -->
+  <div id="tap-modal" class="tap-modal">
+    <div class="tap-modal-content">
+      <h2 class="tap-modal-title">Tap Tempo</h2>
+      <p class="tap-modal-subtitle">Tap to the beat of your song</p>
+
+      <div id="tap-bpm-display" class="tap-bpm-display">---</div>
+      <div id="tap-count" class="tap-count">Start tapping...</div>
+
+      <button id="tap-area-btn" class="tap-area-btn" type="button">TAP</button>
+      <p class="tap-hint">or press SPACEBAR</p>
+
+      <div class="tap-actions">
+        <button id="tap-reset-btn" class="tap-action-btn secondary" type="button">Reset</button>
+        <button id="tap-use-btn" class="tap-action-btn primary" type="button" disabled>Use This BPM</button>
+      </div>
+
+      <button id="tap-close-btn" style="position: absolute; top: 1rem; right: 1rem; padding: 0.5rem; color: var(--text-muted);" type="button" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/calculator.js"></script>
+  <script src="/js/taptempo.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

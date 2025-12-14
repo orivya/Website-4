@@ -1,0 +1,158 @@
+{
+  "homepage": {
+    "WebApplication": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MixCalc - Delay & Reverb Calculator",
+      "description": "Free online calculator for delay and reverb timing. Converts BPM to milliseconds for all note values including dotted and triplet.",
+      "url": "https://mixcalc.com/",
+      "applicationCategory": "Multimedia",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "MixCalc",
+        "url": "https://mixcalc.com"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "125",
+        "_note": "Add when you have real ratings"
+      }
+    },
+    "FAQPage": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you calculate delay time from BPM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To calculate delay time from BPM, use the formula: 60,000 ÷ BPM = quarter note in milliseconds. For example, at 120 BPM: 60,000 ÷ 120 = 500ms for a quarter note. Divide by 2 for eighth notes (250ms), by 4 for sixteenth notes (125ms)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is pre-delay in reverb?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pre-delay is the time between the original sound and the onset of the reverb. It creates separation between the dry signal and the wet reverb, helping maintain clarity. Typical values range from 20-150ms, with tempo-synced pre-delays often using 1/8 or 1/16 note values."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I sync delay to tempo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Syncing delay to your song's tempo helps the effect blend musically with your track. Tempo-synced delays sit rhythmically in the mix and don't clash with the groove. Common choices are 1/4 note for slower, spacious delays or 1/8 and 1/16 notes for tighter, rhythmic effects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a dotted note delay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A dotted note delay is 1.5 times the length of a regular note. A dotted eighth note, for example, equals an eighth note plus a sixteenth note. Dotted delays create a bouncy, rhythmic feel popular in genres like ambient, rock, and country."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What delay time for 120 BPM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 120 BPM: Quarter note (1/4) = 500ms, Eighth note (1/8) = 250ms, Sixteenth note (1/16) = 125ms. For dotted values: Dotted eighth = 375ms. For triplets: Eighth note triplet = 167ms."
+          }
+        }
+      ]
+    },
+    "Organization": {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MixCalc",
+      "url": "https://mixcalc.com",
+      "logo": "https://mixcalc.com/assets/logo.svg",
+      "sameAs": [
+        "https://twitter.com/mixcalc"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hello@mixcalc.com",
+        "contactType": "customer support"
+      }
+    },
+    "BreadcrumbList": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mixcalc.com/"
+        }
+      ]
+    }
+  },
+  "about": {
+    "BreadcrumbList": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mixcalc.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": "https://mixcalc.com/about.html"
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "Product": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "MixCalc Pro",
+      "description": "Advanced audio timing tools for professional producers",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Core delay and reverb calculator"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "5",
+          "priceCurrency": "USD",
+          "billingIncrement": "P1M",
+          "description": "Advanced features for power users",
+          "availability": "https://schema.org/ComingSoon"
+        }
+      ]
+    }
+  },
+  "_implementation_notes": {
+    "where_to_add": "Add schema markup in <script type='application/ld+json'> tags in the <head> section of each page",
+    "validation": "Validate at https://validator.schema.org/ or Google's Rich Results Test",
+    "future_additions": [
+      "HowTo schema for tutorials",
+      "Article schema for blog posts",
+      "Review/Rating schema when you have user reviews"
+    ]
+  }
+}
